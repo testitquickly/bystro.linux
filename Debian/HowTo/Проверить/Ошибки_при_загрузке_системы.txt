@@ -22,13 +22,11 @@ Creation-Date: 2022-10-31T15:32:06+02:00
 
 При загрузке системы bluetooth кидает ошибки
 
-'''
-bluetoothd[816]: src/plugin.c:plugin_init() Failed to init vcp plugin
-bluetoothd[816]: src/plugin.c:plugin_init() Failed to init mcp plugin
-bluetoothd[816]: src/plugin.c:plugin_init() Failed to init bap plugin
-bluetoothd[816]: profiles/sap/server.c:sap_server_register() Sap driver initialization failed
-bluetoothd[816]: sap-server: Operation not permitted (1)
-'''
+''bluetoothd[816]: src/plugin.c:plugin_init() Failed to init vcp plugin''
+''bluetoothd[816]: src/plugin.c:plugin_init() Failed to init mcp plugin''
+''bluetoothd[816]: src/plugin.c:plugin_init() Failed to init bap plugin''
+''bluetoothd[816]: profiles/sap/server.c:sap_server_register() Sap driver initialization failed''
+''bluetoothd[816]: sap-server: Operation not permitted (1)''
 
 но при этом bluetooth работает без проблем.
 
@@ -43,10 +41,8 @@ bluetoothd[816]: sap-server: Operation not permitted (1)
 
 в строку запуска добавить параметры
 
-'''
-[Service]
-ExecStart=/usr/libexec/bluetooth/bluetoothd --noplugin=sap,mcp,vcp,bap
-'''
+''[Service]''
+''ExecStart=/usr/libexec/bluetooth/bluetoothd --noplugin=sap,mcp,vcp,bap''
 
 Сохранить, выйти.
 
