@@ -64,4 +64,10 @@ $USER — это переменная окружения, в ней имя де�
 
 ''sudo curl -L "https://github.com/docker/compose/releases/download/v2.22.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose && sudo chmod +x /usr/local/bin/docker-compose && docker-compose --version''
 
+===== Удалить =====
+
+''sudo apt purge docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras''
+
+Контейнеры, образы и тома на диске сохранятся.
+
 См. [[Software:Docker]]
