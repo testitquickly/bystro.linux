@@ -33,7 +33,9 @@ Creation-Date: 2023-12-10T16:48:34+02:00
 
 ''sudo rm -R /opt/libreoffice*''
 
-Также встроенный в дистрибутив LO можно удалить через Apper или Discover.
+Также встроенный в дистрибутив LO можно удалить через Apper или Discover. Или через 
+
+''sudo apt purge 'libreoffice-*' python3-uno''
 
 Можно и не удалять, если нужно одновременно несколько версий LibreOffice.
 
