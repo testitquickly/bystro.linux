@@ -99,3 +99,22 @@ https://addons.mozilla.org/ru/firefox/addon/ublock-origin/reviews/
 
 См. пример [[Webdev:habr]]
 
+===== External Application Launcher =====
+
+https://addons.mozilla.org/en-US/firefox/addon/external-application/ или https://github.com/andy-portmen/external-application-button
+
+Например, я скачиваю видео с youtube через yt-dlp в Konsole через алиас, за которым стоит сложный конфиг в отдельном файле. Можно сделать всё нажатием одной кнопки в браузере прямо со страницы видео в Youtube.
+
+Установить расширение, затем установить для него Native Integration Client: 
+> в настройках расширения перейти в раздел Native Integration, 
+> [Download Native Client] — Firefox скачает файл ''linux.zip'', содержимое которого надо распаковать в отдельном каталоге и установить.
+
+В разделе Application Setup:
+
+* Display Name = произвольное название скрипта (будет отображаться при клике по кнопке расширения)
+* Executable Name = ''/usr/bin/konsole''
+* Arguments = ''-e /usr/bin/env YTDLP_SHOW_DIALOG=1 /usr/local/bin/yt-dlp --config-location "/ПОЛНЫЙ_ПУТЬ_ДО_КОНФИГА/download_video_720" "[HREF]"''
+* Placement = если скрипт будет только один, то можно поставить галочку Activate with clicking the toolbar button
+* List of applications = выбрать из списка название своего скрипта из Display Name
+
+В будущем, если будут изменения в настройке, надо нажимать [Edit Application].
