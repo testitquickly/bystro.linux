@@ -1,0 +1,7 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+Creation-Date: 2026-11-30T21:37:31+02:00
+
+====== Масштабирование экрана ======
+
+[ @ ]
