@@ -1,0 +1,38 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+Creation-Date: 2026-12-06T23:37:37+02:00
+
+====== Ярлык на запуск файла в меню программ ======
+
+[ @kde ]
+
+Например, есть у меня mindMap в [[Software:EdrawMind]], которую я хочу запускать через ярлык в меню программ.
+
+===== Сделать файл запуска =====
+
+В ''~/.local/share/applications'' сделать файл, например, ''edrawmind-file-ideas.desktop''
+
+Текст:
+
+''[Desktop Entry]''
+''Name=Идеи.emmx''
+''Type=Application''
+''Categories=Office;''
+''Encoding=UTF-8''
+''# Путь к файлу держать в кавычках на случай пробелов.''
+''Exec=/usr/bin/env -u LD_LIBRARY_PATH /opt/EdrawMind-10/EdrawMind "/home/astenix/MindMap/Идеи.emmx"''
+''Comment=EdrawMind > Идеи''
+''Terminal=false''
+''StartupNotify=false''
+''Icon=edrawmind''
+''X-KDE-SubstituteUID=false''
+
+Это опциональное:
+
+* NoDisplay=false — показывать ярлык в меню.
+* PrefersNonDefaultGPU=false — не запрашивать отдельную видеокарту.
+* X-KDE-SubstituteUID=false — не запускать от другого пользователя.
+
+===== Перезагрузить меню программ =====
+
+''kbuildsycoca6 --noincremental''
