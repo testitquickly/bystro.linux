@@ -4,4 +4,34 @@ Creation-Date: 2026-12-07T15:24:18+02:00
 
 ====== Починить флэшку после грубого отключения ======
 
-[ @ ]
+[ @usb ]
+
+Есть крупная флэшка SanDisk на 250 gb. Произошло грубое отключение (провод дернулся), и при повторном подключении драйвер ntfs3 поэтому отказывается её «подключать».
+
+''lsblk -o NAME,TRAN,SIZE,FSTYPE,MOUNTPOINTS,MODEL''
+''sudo dmesg -T | tail -n 80''
+
+В ответе виден диск 
+
+''NAME        TRAN     SIZE FSTYPE MOUNTPOINTS MODEL''
+''sda         usb    232,9G                    SanDisk SD9SN8W256G''
+''└─sda1             232,9G ntfs''    
+
+и алерты
+
+''sda: sda1''
+''sd 0:0:0:0: [sda] Attached SCSI disk''
+''ntfs3(sda1): It is recommened to use chkdsk.''
+''ntfs3(sda1): volume is dirty and "force" flag is not set!''
+
+Если ой и файлы очень нужны — можно смонтировать флэшку на чтение и скопировать все ее файлы в отдельный каталог:
+
+''sudo apt install ntfs-3g''
+''sudo mkdir -p /mnt/sandisk''
+''sudo mount -t ntfs-3g -o ro /dev/sda1 /mnt/sandisk''
+
+Если нет, можно снять флаг dirty на //неподключённом// разделе:
+
+''sudo ntfsfix -d /dev/sda1''
+
+Больше не пользоваться проводом, на котором произошел сбой.
