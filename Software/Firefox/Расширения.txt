@@ -111,10 +111,16 @@ https://addons.mozilla.org/en-US/firefox/addon/external-application/ или http
 
 В разделе Application Setup:
 
-* Display Name = произвольное название скрипта (будет отображаться при клике по кнопке расширения)
+* Display Name = ''youtube save video'' (произвольное название скрипта, будет отображаться при клике по кнопке расширения)
 * Executable Name = ''/usr/bin/konsole''
 * Arguments = ''-e /usr/bin/env YTDLP_SHOW_DIALOG=1 /usr/local/bin/yt-dlp --config-location "/ПОЛНЫЙ_ПУТЬ_ДО_КОНФИГА/download_video_720" "[HREF]"''
 * Placement = если скрипт будет только один, то можно поставить галочку Activate with clicking the toolbar button
 * List of applications = выбрать из списка название своего скрипта из Display Name
 
 В будущем, если будут изменения в настройке, надо нажимать [Edit Application].
+
+Иногда какие-то скачивания будут выполняться с ошибкой, а то и вообще не будут скачиваться. При этом окно Konsole будет закрываться, и понять проблему будет невозможно. Поэтому надо сразу сделать второй профиль с названием вроде youtube save video keep Konsole open где в поле Arguments будет другой вызов:
+
+''-e /bin/bash -c '/usr/bin/env YTDLP_SHOW_DIALOG=1 /usr/local/bin/yt-dlp --config-location "/home/astenix/myConfigs/myScripts/youtube/download_video_720" "$1"; printf "\nНажать Enter, чтобы закрыть окно…"; read -r _' bash "[HREF]"''
+
+Хорошо бы и иконку ему сделать отдельную. Переключаться между этими скриптами — правой кнопкой мыши.
